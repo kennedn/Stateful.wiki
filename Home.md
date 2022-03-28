@@ -1,7 +1,9 @@
-## Welcome to the Stateful wiki!
+# Stateful wiki
 
-Coming straight from the settings page? Head on over the the [Configuring The App](Configuring-The-App).
+![](resources/appstore/banner-1.png)
+
+Coming straight from the settings page? Head on over to [Configuration](Configuration) to get started.
 
 ## Index
-- [Configuring The App](Configuring-The-App)
+- [Configuration](Configuration)
 - [JSON Protocol](JSON-Protocol)
