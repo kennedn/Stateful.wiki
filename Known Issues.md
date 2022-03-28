@@ -1,6 +1,17 @@
-# Android Issues
+# Pebble Original does not support custom icons
+### Issue
 
-## Button clicks take longer than expected
+Custom icon's do not appear when using a Pebble Original
+
+### Reason 
+
+Due to memory constriants on the Original Pebble, custom icons are disabled on the platform.
+
+### Workaround
+
+None
+
+# Button clicks take longer than expected
 
 ### Issue
 
@@ -14,9 +25,8 @@ Battery saving mechanics on certain android devices can put the PebbleKit enviro
 
 Consult https://dontkillmyapp.com/ on the best way to workaround android battery saving issues for the Pebble app.
 
-# iOS Issues
 
-## Settings page does not reopen
+# Settings page does not reopen
 
 ### Issue
 
@@ -35,11 +45,11 @@ Interally this is due to subsequent calls to `Pebble.openURL()` not being honour
 
 Simply reopen Stateful's settings window manually 
 
-## Pebble App freezes when adding icon
+# Pebble App freezes when adding icon
 
 ### Issue
 
-When submitting a request to add a large icon,a significant delay can be incurred whilst the image is processed internally.
+When submitting a request to add a large icon on iOS, a significant delay can be incurred whilst the image is processed internally.
 
 ### Reason
 
