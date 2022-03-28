@@ -16,7 +16,7 @@ Data within stateful is mostly represented as a single 'tiles' JSON object. This
 
 # JSON Structure
 
-The general structure of the tiles object is [Global Metadata](#global-metadata) followed by one or more [Tile](#tiles) objects.
+The general structure of the 'tiles' object is [Global Metadata](#global-metadata) followed by one or more [Tile](#tiles) objects.
 
 # Global Metadata
 
@@ -49,12 +49,10 @@ Example:
   "keep_alive": true,
   "base_url": "https://cool.api/api/v1.0/",
   "headers": {
-  "Content-Type": "application/json",
-  "Authorization": "Basic Tm9zZXkgb25lIGFyZW50IHlvdSA6KQ=="
+    "Content-Type": "application/json",
+    "Authorization": "Basic Tm9zZXkgb25lIGFyZW50IHlvdSA6KQ=="
   },
-  "tiles": [
-  {}
-  ]
+  "tiles": []
 }
 ```
 
@@ -98,22 +96,22 @@ Example:
   "color": "#0055aa",
   "highlight": "#00aaff",
   "texts": [
-  "office",
-  "attic",
-  "bedroom",
-  "hall down",
-  "hall up",
-  "",
-  "lights"
+    "office",
+    "attic",
+    "bedroom",
+    "hall down",
+    "hall up",
+    "",
+    "lights"
   ],
   "icon_keys": [
-  "eccbc87e",
-  "eccbc87e",
-  "eccbc87e",
-  "eccbc87e",
-  "eccbc87e",
-  "",
-  "eccbc87e"
+    "eccbc87e",
+    "eccbc87e",
+    "eccbc87e",
+    "eccbc87e",
+    "eccbc87e",
+    "",
+    "eccbc87e"
   ]
 }
 ```
@@ -153,7 +151,6 @@ There are four types of button:
   "type": 0,
   "method": "",
   "url": "",
-  "headers": {},
   "headers": {},
   "data": [],
 },
@@ -196,8 +193,8 @@ Examples:
   "url": "bulb",
   "headers": {},
   "data": [
-  {"code": "on"},
-  {"code": "off"}
+    {"code": "on"},
+    {"code": "off"}
   ]
 }
 ```
@@ -209,9 +206,9 @@ Examples:
   "url": "tvcom/input_select",
   "headers": {},
   "data": [
-  {"code": "hdmi_1"},
-  {"code": "hdmi_2"},
-  {"code": "hdmi_3"}
+    {"code": "hdmi_1"},
+    {"code": "hdmi_2"},
+    {"code": "hdmi_3"}
   ]
 }
 
@@ -225,13 +222,13 @@ Examples:
   "headers": {},
   "data": [],
   "status": {
-  "method": "",
-  "url": "",
-  "headers": {},
-  "data": {},
-  "variable": "",
-  "good": ,
-  "bad": 
+    "method": "",
+    "url": "",
+    "headers": {},
+    "data": {},
+    "variable": "",
+    "good": ,
+    "bad": 
   }
 },
 ```
@@ -271,13 +268,13 @@ Examples:
   "headers": {},
   "data": {"code": "toggle"},
   "status": {
-  "method": "PUT",
-  "url": "wifi_bulb/bedroom",
-  "headers": {},
-  "data": {"code": "status"},
-  "variable": "onoff",
-  "good": 1,
-  "bad": 0
+    "method": "PUT",
+    "url": "wifi_bulb/bedroom",
+    "headers": {},
+    "data": {"code": "status"},
+    "variable": "onoff",
+    "good": 1,
+    "bad": 0
   }
 }
 ```
@@ -289,17 +286,17 @@ Examples:
   "url": "tvcom/power",
   "headers": {},
   "data": [
-  {"code": "on"},
-  {"code": "off"}
+    {"code": "on"},
+    {"code": "off"}
   ],
   "status": {
-  "method": "PUT",
-  "url": "tvcom/power",
-  "headers": {},
-  "data": {"code": "status"},
-  "variable": "status.power[0].onoff",
-  "good": "on",
-  "bad": "off"
+    "method": "PUT",
+    "url": "tvcom/power",
+    "headers": {},
+    "data": {"code": "status"},
+    "variable": "status.power[0].onoff",
+    "good": "on",
+    "bad": "off"
   }
 }
 
@@ -310,13 +307,13 @@ Examples:
 "mid": {
   "type": 2,
   "status": {
-  "method": "",
-  "url": "",
-  "headers": {},
-  "data": {},
-  "variable": "",
-  "good": ,
-  "bad": 
+    "method": "",
+    "url": "",
+    "headers": {},
+    "data": {},
+    "variable": "",
+    "good": ,
+    "bad": 
   }
 },
 ```
@@ -338,14 +335,14 @@ Example:
 ```json
 "mid": {
   "type": 2,
-   "status": {
-  "method": "PUT",
-  "url": "tvcom/power",
-  "headers": {},
-  "data": {"code": "status"},
-  "variable": "status.power[0].onoff",
-  "good": "on",
-  "bad": "off"
+  "status": {
+    "method": "PUT",
+    "url": "tvcom/power",
+    "headers": {},
+    "data": {"code": "status"},
+    "variable": "status.power[0].onoff",
+    "good": "on",
+    "bad": "off"
   }
 },
 ```
@@ -369,26 +366,26 @@ The standard set of icons are defined as follows:
 
 |Key     |Label   |Icon |
 |--------|--------|-----|
-|c4ca4238|Default|![](resources/icons/default.png)|
-|c81e728d|Tv|![](resources/icons/tv.png)|
-|eccbc87e|Bulb|![](resources/icons/bulb.png)|
-|a87ff679|Monitor|![](resources/icons/monitor.png)|
-|e4da3b7f|Call|![](resources/icons/call.png)|
-|1679091c|Plus|![](resources/icons/plus.png)|
-|8f14e45f|Minus|![](resources/icons/minus.png)|
-|c9f0f895|Star|![](resources/icons/star.png)|
-|45c48cce|Power|![](resources/icons/power.png)|
-|d3d94468|Input|![](resources/icons/input.png)|
-|6512bd43|Mute|![](resources/icons/mute.png)|
-|c20ad4d7|Aspect|![](resources/icons/aspect.png)|
-|c51ce410|Plant|![](resources/icons/plant.png)|
-|aab32389|Mail|![](resources/icons/mail.png)|
-|9bf31c7f|Bolt|![](resources/icons/bolt.png)|
-|c74d97b0|Notification|![](resources/icons/notification.png)|
-|70efdf2e|Flame|![](resources/icons/flame.png)|
-|6f4922f4|Unlock|![](resources/icons/unlock.png)|
-|1f0e3dad|Lock|![](resources/icons/lock.png)|
-|98f13708|Droplet|![](resources/icons/droplet.png)|
+|c4ca4238|Default|![](resources/JSON%20Protocol/default.png)|
+|c81e728d|Tv|![](resources/JSON%20Protocol/tv.png)|
+|eccbc87e|Bulb|![](resources/JSON%20Protocol/bulb.png)|
+|a87ff679|Monitor|![](resources/JSON%20Protocol/monitor.png)|
+|e4da3b7f|Call|![](resources/JSON%20Protocol/call.png)|
+|1679091c|Plus|![](resources/JSON%20Protocol/plus.png)|
+|8f14e45f|Minus|![](resources/JSON%20Protocol/minus.png)|
+|c9f0f895|Star|![](resources/JSON%20Protocol/star.png)|
+|45c48cce|Power|![](resources/JSON%20Protocol/power.png)|
+|d3d94468|Input|![](resources/JSON%20Protocol/input.png)|
+|6512bd43|Mute|![](resources/JSON%20Protocol/mute.png)|
+|c20ad4d7|Aspect|![](resources/JSON%20Protocol/aspect.png)|
+|c51ce410|Plant|![](resources/JSON%20Protocol/plant.png)|
+|aab32389|Mail|![](resources/JSON%20Protocol/mail.png)|
+|9bf31c7f|Bolt|![](resources/JSON%20Protocol/bolt.png)|
+|c74d97b0|Notification|![](resources/JSON%20Protocol/notification.png)|
+|70efdf2e|Flame|![](resources/JSON%20Protocol/flame.png)|
+|6f4922f4|Unlock|![](resources/JSON%20Protocol/unlock.png)|
+|1f0e3dad|Lock|![](resources/JSON%20Protocol/lock.png)|
+|98f13708|Droplet|![](resources/JSON%20Protocol/droplet.png)|
 
 `icon_keys` can be configured for each tile in their respective [Payload](#payload) section.
 
@@ -433,12 +430,14 @@ Fully constructed JSON objects can be pasted directly into the clay config 'JSON
           "type": "1",
           "method": "PUT",
           "url": "meross/office",
+          "headers": {},
           "data": {
             "code": "toggle"
           },
           "status": {
             "method": "PUT",
             "url": "meross/office",
+            "headers": {},
             "data": {
               "code": "status"
             },
@@ -451,39 +450,41 @@ Fully constructed JSON objects can be pasted directly into the clay config 'JSON
           "type": 1,
           "method": "PUT",
           "url": "meross/attic",
+          "headers": {},
           "data": {
             "code": "toggle"
           },
           "status": {
             "method": "PUT",
             "url": "meross/attic",
+            "headers": {},
             "data": {
               "code": "status"
             },
             "variable": "onoff",
             "good": 1,
             "bad": 0
-          },
-          "headers": {}
+          }
         },
         "mid": {
           "type": 1,
           "method": "PUT",
           "url": "meross/bedroom",
+          "headers": {},
           "data": {
             "code": "toggle"
           },
           "status": {
             "method": "PUT",
             "url": "meross/bedroom",
+            "headers": {},
             "data": {
               "code": "status"
             },
             "variable": "onoff",
             "good": 1,
             "bad": 0
-          },
-          "headers": {}
+          }
         },
         "mid_hold": {
           "type": 3
@@ -492,20 +493,21 @@ Fully constructed JSON objects can be pasted directly into the clay config 'JSON
           "type": 1,
           "method": "PUT",
           "url": "meross/hall_up",
+          "headers": {},
           "data": {
             "code": "toggle"
           },
           "status": {
             "method": "PUT",
             "url": "meross/hall_up",
+            "headers": {},
             "data": {
               "code": "status"
             },
             "variable": "onoff",
             "good": 1,
             "bad": 0
-          },
-          "headers": {}
+          }
         },
         "down_hold": {
           "type": 3
@@ -586,20 +588,21 @@ Fully constructed JSON objects can be pasted directly into the clay config 'JSON
           "type": 1,
           "method": "PUT",
           "url": "meross/hall_down",
+          "headers": {},
           "data": {
             "code": "toggle"
           },
           "status": {
             "method": "PUT",
             "url": "meross/hall_down",
+            "headers": {},
             "data": {
               "code": "status"
             },
             "variable": "onoff",
             "good": 1,
             "bad": 0
-          },
-          "headers": {}
+          }
         },
         "down_hold": {
           "type": 3
@@ -634,112 +637,68 @@ Fully constructed JSON objects can be pasted directly into the clay config 'JSON
           "type": 1,
           "method": "PUT",
           "url": "tvcom/ir_key",
+          "headers": {},
           "data": {
             "code": "power"
           },
           "status": {
             "method": "PUT",
             "url": "tvcom/power",
+            "headers": {},
             "data": {
               "code": "status"
             },
             "variable": "status",
             "good": "on",
             "bad": "off"
-          },
-          "headers": {}
+          }
         },
         "up_hold": {
           "type": 0,
           "method": "PUT",
           "url": "tvcom/volume",
+          "headers": {},
           "variable": "code",
           "data": {
             "code": "+5"
-          },
-          "status": {
-            "method": "PUT",
-            "url": "",
-            "headers": {},
-            "data": {},
-            "variable": "",
-            "good": "",
-            "bad": ""
-          },
-          "headers": {}
+          }
         },
         "mid": {
           "type": 0,
           "method": "PUT",
           "url": "tvcom/ir_key",
+          "headers": {},
           "data": {
             "code": "input"
-          },
-          "status": {
-            "method": "PUT",
-            "url": "",
-            "headers": {},
-            "data": {},
-            "variable": "",
-            "good": "",
-            "bad": ""
-          },
-          "headers": {}
+          }
         },
         "mid_hold": {
           "type": 0,
           "method": "PUT",
           "url": "tvcom/ir_key",
+          "headers": {},
           "data": {
             "code": "mute"
-          },
-          "status": {
-            "method": "PUT",
-            "url": "",
-            "headers": {},
-            "data": {},
-            "variable": "",
-            "good": "",
-            "bad": ""
-          },
-          "headers": {}
+          }
         },
         "down": {
           "type": 0,
           "method": "PUT",
           "url": "tvcom/ir_key",
+          "headers": {},
           "data": {
             "code": "ratio"
-          },
-          "status": {
-            "method": "PUT",
-            "url": "",
-            "headers": {},
-            "data": {},
-            "variable": "",
-            "good": "",
-            "bad": ""
-          },
-          "headers": {}
+          }
         },
         "down_hold": {
           "type": 0,
           "method": "PUT",
           "url": "tvcom/volume",
+          "headers": {},
           "variable": "code",
           "data": {
             "code": "-5"
-          },
-          "status": {
-            "method": "PUT",
-            "url": "",
-            "headers": {},
-            "data": {},
-            "variable": "",
-            "good": "",
-            "bad": ""
-          },
-          "headers": {}
+          }
         }
       }
     },
@@ -772,88 +731,55 @@ Fully constructed JSON objects can be pasted directly into the clay config 'JSON
           "status": {
             "method": "PUT",
             "url": "pc",
+            "headers": {},
             "data": {
               "code": "status"
             },
             "variable": "status",
             "good": "on",
             "bad": "off"
-          },
-          "method": "PUT",
-          "url": "",
-          "headers": {},
-          "data": {}
+          }
         },
         "up_hold": {
           "type": 0,
           "method": "PUT",
           "url": "pc",
+          "headers": {},
           "data": {
             "code": "power"
-          },
-          "status": {
-            "method": "PUT",
-            "url": "",
-            "headers": {},
-            "data": {},
-            "variable": "",
-            "good": "",
-            "bad": ""
-          },
-          "headers": {}
+          }
         },
         "mid": {
           "type": 2,
           "status": {
             "method": "PUT",
             "url": "laptop",
+            "headers": {},
             "data": {
               "code": "status"
             },
             "variable": "status",
             "good": "on",
             "bad": "off"
-          },
-          "method": "PUT",
-          "url": "",
-          "headers": {},
-          "data": {}
+          }
         },
         "mid_hold": {
           "type": 0,
           "method": "PUT",
           "url": "laptop",
+          "headers": {},
           "data": {
             "code": "power"
-          },
-          "status": {
-            "method": "PUT",
-            "url": "",
-            "headers": {},
-            "data": {},
-            "variable": "",
-            "good": "",
-            "bad": ""
-          },
-          "headers": {}
+          }
         },
         "down": {
           "type": 0,
           "method": "PUT",
           "url": "alert",
+          "headers": {},
           "data": {
             "message": "find_phone"
-          },
-          "status": {
-            "method": "PUT",
-            "url": "",
-            "headers": {},
-            "data": {},
-            "variable": "",
-            "good": "",
-            "bad": ""
-          },
-          "headers": {}
+          }
         },
         "down_hold": {
           "type": 3
