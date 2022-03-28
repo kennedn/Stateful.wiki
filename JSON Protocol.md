@@ -1,8 +1,6 @@
-# JSON Protocol
 
-Data within stateful is mostly represented as a single 'tiles' JSON object. This page goes into detail on the internal format of this JSON object.
+Data within stateful is mostly represented as a single 'tiles' JSON object. This page goes into detail on the internal format of this object.
 
-- [JSON Protocol](#json-protocol)
 - [JSON Structure](#json-structure)
 - [Global Metadata](#global-metadata)
 - [Tiles](#tiles)
@@ -55,7 +53,7 @@ Example:
   "Authorization": "Basic Tm9zZXkgb25lIGFyZW50IHlvdSA6KQ=="
   },
   "tiles": [
-  {...}
+  {}
   ]
 }
 ```
@@ -124,12 +122,12 @@ Example:
 
 ```json
 "buttons": {
-  "up": {...},
-  "up_hold": {...},
-  "mid": {...},
-  "mid_hold": {...},
-  "down": {...},
-  "down_hold": {...}
+  "up": {},
+  "up_hold": {},
+  "mid": {},
+  "mid_hold": {},
+  "down": {},
+  "down_hold": {}
 }
 ```
 
