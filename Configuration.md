@@ -1,57 +1,18 @@
-The configuration page is split up into several distinct sections, most of these sections are concerned with keying data that will be used in the watch app and to perform REST calls. 
+The `Stateful` settings page is split up into several distinct sections, most of these sections are concerned with keying data that will be used in the watch app and to perform REST calls. 
 
-
-## JSON Manager
-
-The JSON Manager can be used to export the current tile configuration or import previously saved configuration. See [JSON Protocol](JSON%20Protocol) for detailed information on the construction of this object.
-
-> **TIP**: Once you are happy with your configuration, it's advisable to take a backup by copying the JSON input field out into a file
-
-![](resources/Configuration/section_json_example.png)
-
-|Field        |Type|Description|
-|-------------|-------------|-----------|
-|JSON|`input`     |A JSON representation of the currently loaded tile config, can be overwritten with backup config|
-|Import |`button`    |Attempts to import whatever config is present in the `JSON` field|
-
-
-## Icon Manger
-
-The Icon manager is an **_experimental feature_** that allows for the import of external icons, extending the [defualt list of available icons](JSON%20Protocol.md#icon-keys).
-
-The specified URL must resolve to a .PNG file. The following specification is advised for best results:
-|Param|Value|
-|-----|-----|
-|Width|18   |
-|Height|18  |
-|Color Type| RGBA|
-
-
-![](resources/Configuration/section_icon.png)
-|Field        |Type|Description|
-|-------------|-------------|-----------|
-|Custom Icons|`select`     |Selects which icon to view. Also controls icon  addition and deletion|
-|Name|`input`     |A friendly name for a given icon, will appear in `Icon` fields in other sections|
-|URL|`input`     |A URL that should resolve to a PNG image|
-|Submit |`button`    |Submits a request to import the PNG file defined in the `URL` field|
-
-
-> **_NOTE:_**: The `Icon Manager` section does not appear on Pebble Original devices (see the [known issue](Known%20Issues#Pebble-Original-does-not-support-custom-icons)).
->
-> **_NOTE:_**: The `Custom Icons` field has two special functions, `Add Icon` and `Remove Icon`. On iOS the settings page must be re-opened manually after triggering each function (see the [known issue](Known%20Issues#Settings-page-does-not-reopen)).
-
-### Example
-
-After selecting "Add Icon" in the `Custom Icons` selection menu, you will be presented with a small form to fill in:
-
-![](resources/Configuration/section_icon_example1.png)
-
-Upon submission, the settings page will close and reopen, if all went well the new icon will appear as a selectable option in all Icon fields within the settings page.
-
-![](resources/Configuration/section_icon_example2.png)
-
-
-
+- [Global](#global)
+  - [Example](#example)
+- [Tile](#tile)
+  - [Example](#example-1)
+- [Button](#button)
+  - [Example](#example-2)
+- [Button [Action]](#button-action)
+  - [Example](#example-3)
+- [Button [Status]](#button-status)
+  - [Example](#example-4)
+- [JSON Manager](#json-manager)
+- [Icon Manger](#icon-manger)
+  - [Example](#example-5)
 ## Global 
 
 The global section contains top level fields that affect every tile or modify general app behaviour in some way.
@@ -178,4 +139,55 @@ The status section contains fields that define a HTTP request and how to treat t
 ### Example
 
 ![](resources/Configuration/section_button_status_example.png)
+
+
+## JSON Manager
+
+The JSON Manager can be used to export the current tile configuration or import previously saved configuration. See [JSON Protocol](JSON%20Protocol) for detailed information on the construction of this object.
+
+> **TIP**: Once you are happy with your configuration, it's advisable to take a backup by copying the JSON input field out into a file
+
+![](resources/Configuration/section_json_example.png)
+
+|Field        |Type|Description|
+|-------------|-------------|-----------|
+|JSON|`input`     |A JSON representation of the currently loaded tile config, can be overwritten with backup config|
+|Import |`button`    |Attempts to import whatever config is present in the `JSON` field|
+
+
+## Icon Manger
+
+The Icon manager is an **_experimental feature_** that allows for the import of external icons, extending the [defualt list of available icons](JSON%20Protocol.md#icon-keys).
+
+The specified URL must resolve to a .PNG file. The following specification is advised for best results:
+|Param|Value|
+|-----|-----|
+|Width|18   |
+|Height|18  |
+|Color Type| RGBA|
+
+
+![](resources/Configuration/section_icon.png)
+|Field        |Type|Description|
+|-------------|-------------|-----------|
+|Custom Icons|`select`     |Selects which icon to view. Also controls icon  addition and deletion|
+|Name|`input`     |A friendly name for a given icon, will appear in `Icon` fields in other sections|
+|URL|`input`     |A URL that should resolve to a PNG image|
+|Submit |`button`    |Submits a request to import the PNG file defined in the `URL` field|
+
+
+> **_NOTE:_**: The `Custom Icons` field has two special functions, `Add Icon` and `Remove Icon`. On iOS the settings page must be re-opened manually after triggering each function (see the [known issue](Known%20Issues#Settings-page-does-not-reopen)).
+> 
+> **_NOTE:_**: The `Icon Manager` section does not appear on Pebble Original devices (see the [known issue](Known%20Issues#Pebble-Original-does-not-support-custom-icons)).
+
+### Example
+
+After selecting "Add Icon" in the `Custom Icons` selection menu, you will be presented with a small form to fill in:
+
+![](resources/Configuration/section_icon_example1.png)
+
+Upon submission, the settings page will close and reopen, if all went well the new icon will appear as a selectable option in all Icon fields within the settings page.
+
+![](resources/Configuration/section_icon_example2.png)
+
 
