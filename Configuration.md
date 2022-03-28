@@ -1,5 +1,56 @@
+The configuration page is split up into several distinct sections, most of these sections are concerned with keying data that will be used in the watch app and to perform REST calls. 
 
-Data within stateful is mostly represented as a single 'tiles' JSON object. This page goes into detail on the internal format of this object.
+
+## JSON Manager
+
+The JSON Manager can be used to export the current tile configuration or import previously saved configuration. See [JSON Protocol](JSON%20Protocol) for detailed information on the construction of this object.
+
+> **TIP**: Once you are happy with your configuration, it's advisable to take a backup by copying the JSON input field out into a file
+
+![](resources/Configuration/section_json_example.png)
+
+|Field        |Type|Description|
+|-------------|-------------|-----------|
+|JSON|`input`     |A JSON representation of the currently loaded tile config, can be overwritten with backup config|
+|Import |`button`    |Attempts to import whatever config is present in the `JSON` field|
+
+
+## Icon Manger
+
+The Icon manager is an **_experimental feature_** that allows for the import of external icons, extending the [defualt list of available icons](JSON%20Protocol.md#icon-keys).
+
+The specified URL must resolve to a .PNG file. The following specification is advised for best results:
+|Param|Value|
+|-----|-----|
+|Width|18   |
+|Height|18  |
+|Color Type| RGBA|
+
+
+![](resources/Configuration/section_icon.png)
+|Field        |Type|Description|
+|-------------|-------------|-----------|
+|Custom Icons|`select`     |Selects which icon to view. Also controls icon  addition and deletion|
+|Name|`input`     |A friendly name for a given icon, will appear in `Icon` fields in other sections|
+|URL|`input`     |A URL that should resolve to a PNG image|
+|Submit |`button`    |Submits a request to import the PNG file defined in the `URL` field|
+
+
+> **_NOTE:_**: The `Icon Manager` section does not appear on Pebble Original devices (see the [known issue](Known%20Issues#Pebble-Original-does-not-support-custom-icons)).
+>
+> **_NOTE:_**: The `Custom Icons` field has two special functions, `Add Icon` and `Remove Icon`. On iOS the settings page must be re-opened manually after triggering each function (see the [known issue](Known%20Issues#Settings-page-does-not-reopen)).
+
+### Example
+
+After selecting "Add Icon" in the `Custom Icons` selection menu, you will be presented with a small form to fill in:
+
+![](resources/Configuration/section_icon_example1.png)
+
+Upon submission, the settings page will close and reopen, if all went well the new icon will appear as a selectable option in all Icon fields within the settings page.
+
+![](resources/Configuration/section_icon_example2.png)
+
+
 
 ## Global 
 
@@ -19,753 +70,112 @@ The global section contains top level fields that affect every tile or modify ge
 
 ![](resources/Configuration/section_global_example.png)
 
-### Notes
-None
-
 
 ## Tile
 
-The tile section contains fields that describe a tile entry in the watch app:
+The tile section contains fields that allow for the keying of one or more tile objects:
 
 ![](resources/Configuration/section_tile.png)
 
 |Field          |Type|Description|
 |-------------|-------------|-----------|
-|Tile Selection|`select`   |Controls selection, addition and removal of tile objects|
-|Name        |`string`   |The display name of the tile in menu|
+|Tile Selection|`select`   |Selects which tile to edit. Also controls tile  addition and deletion|
+|Name        |`string`   |The display name of the tile in app|
 |Color        |`color` |The primary color of the tile|
 |Highlight    |`color`    |The secondary color of the tile|
-|Icon    |`select`   |The display icon of the tile in menu|
+|Icon    |`select`   |The display icon of the tile in app|
 
 ### Example
 
-![](resources/Configuration/section_tile_app.png)
 
 ![](resources/Configuration/section_tile_example.png)
 
-### Notes
-The `Tile Selection` field has two special functions, `Add Tile` and `Remove Tile`. On iOS the settings page must be re-opened manually after triggering either function (see [iOS Known Issues](Known%20Issues#Settings-page-does-not-reopen))
+> **_NOTE:_**: The `Tile Selection` field has two special functions, `Add Tile` and `Remove Tile`. On iOS the settings page must be re-opened manually after triggering each function (see [iOS Known Issues](Known%20Issues#Settings-page-does-not-reopen)).
 
 
-## Payload
 
-The payload object contains all of the information required to build up a tile watch-side. Values are packed and sent down to the watch app:
+## Button
 
-```json
-{
-  "color": "",
-  "highlight": "",
-  "texts": [],
-  "icon_keys": []
-}
-```
+The button section contains fields that allow for the keying of 6 individual buttons per tile. Each button entry contains fields that describe how their REST call operates and how they appear in app.
 
-|Key          |Expected type|Description|
+![](resources/Configuration/section_button.png)
+
+
+|Field          |Type|Description|
 |-------------|-------------|-----------|
-|color        |`hex-string` |A 6 digit hex string, defines the main color for the tile / menu item|
-|highlight    |`boolean`    |A 6 digit hex string, defines the highlight color for the tile / menu item|
-|texts        |`string[]`   |An array of 7 strings representing 6 button clicks and 1 menu title:<br>up, up_hold, mid, mid_hold, down, down_hold, title|
-|icon_keys    |`string[]`   |An array of 7 strings representing 6 icon_keys for each button and 1 menu icon_key:<br>up, up_hold, mid, mid_hold, down, down_hold, title<br>See [Icon Keys](#icon-keys)|
+|Button Selection|`select`   |Selects which button to edit|
+|Button Type|`select`   |Controls the type of REST call that will be made by this button (see below) |
+|Name        |`string`   |The display name of the button in app|
+|Icon    |`select`   |The display icon of the button in app|
 
-**Note: texts & icon_keys must always have 7 values, any buttons that are disabled should specify an empty string, as shown in the below example.**
-
-Example:
-
-```json
-{
-  "color": "#0055aa",
-  "highlight": "#00aaff",
-  "texts": [
-    "office",
-    "attic",
-    "bedroom",
-    "hall down",
-    "hall up",
-    "",
-    "lights"
-  ],
-  "icon_keys": [
-    "eccbc87e",
-    "eccbc87e",
-    "eccbc87e",
-    "eccbc87e",
-    "eccbc87e",
-    "",
-    "eccbc87e"
-  ]
-}
-```
-
-## Buttons
-
-```json
-"buttons": {
-  "up": {},
-  "up_hold": {},
-  "mid": {},
-  "mid_hold": {},
-  "down": {},
-  "down_hold": {}
-}
-```
-
-The `buttons` object consists of 6 buttons. Each of these specifies the values required to call a REST endpoint for a specific click. 
-
-`up`, `mid` and `down` are accessible immediatly after entering a given tile, `up_hold`, `mid_hold` and `down_hold` are 'swapped in' when `mid` is long-pressed, this can be done any number of times to toggle between the two sets.
-
-There are four types of button:
+Depending on the value of `Button Type`, additional sections will appear and require keying :
 
 
-|Button Type  |Value        |Description|
+|Button Type  |Additional Sections        |Description|
 |-------------|-------------|-----------|
-|[Local](#local-type)        |0            |Send a simple XHR request and optionally maintain a local tracker|
-|[Stateful](#stateful-type)     |1            |Send an XHR request and derive a status afterwards from an additional XHR request|
-|[Status Only](#status-only-type)  |2            |Directly derive a status from an initial XHR request |
-|[Disabled](#disabled-type)     |3            |Disables the buttons functionality|
+|[Local](JSON%20Protocol.md#local-type)        |[`Action`](#Button-[Action])            |Sends a HTTP request to an endpoint|
+|[Status Only](JSON%20Protocol.md#status-only-type)  |[`Status`](#Button-[Status])             |Sends a HTTP request to an endpoint and derives a status from the response |
+|[Stateful](JSON%20Protocol.md#stateful-type)     |[`Action`](#Button-[Action]) [`Status`](#Button-[Status])            |Combines the functionality of the `Local` and `Status Only` types. Allows for an endpoints state to be changed via an initial HTTP request and then for a status to be derived via an additional HTTP request|
+|[Disabled](JSON%20Protocol.md#disabled-type)|N/A            |Disables the buttons functionality|
+> **TIP**: Click a link in the `Button Type` Column to be taken to more detailed information on each type
 
-**Note: Six button objects should exist for each tile, if a button is not to be used, the type should be specified as `3` (Disabled).**
+### Example
+![](resources/Configuration/section_button_example.png)
 
-### Local Type
-```json
-"up": {
-  "type": 0,
-  "method": "",
-  "url": "",
-  "headers": {},
-  "data": [],
-},
-```
-Local buttons are specifically for endpoints that cannot provide a status or where it does not make sense to request a status. Some examples may be turning the volume up on a tv or triggering an infrared bulb that cannot describe what state it is in.
 
-|Key          |Expected type|Description|
+## Button [Action]
+
+The action section contains fields that define a simple HTTP request. No response checking is performed, responses with a HTTP status code `< 400` are assumed to have succeded.
+
+![](resources/Configuration/section_button_action.png)
+
+|Field          |Type|Description|
 |-------------|-------------|-----------|
-|type         |`number`     |Button Type|
-|method       |`string`     |XHR Method |
-|url          |`string`     |Partial or full url, see `base_url` in [global settings](#global-settings)|
-|headers      |`Object`     |Optional headers to send alongside data, combined with `headers` in [global settings](#global-settings)|
-|data        |`Objects[]` or `Object`  |One or more data object to send to the endpoint|
+|Method       |`select`     |XHR Method |
+|URL          |`string`     |Partial or full url, see `Base URL` in the [global section](#global)|
+|Headers      |`Object`     |Optional headers to send alongside data, combined with `Headers` in the [global section](#global)|
+|Data        |`Objects[]` or `Object`  |One or more JSON objects to send to the endpoint|
 
-<br>The buttons behaviour will change based on the number of elements provided in the `data` key:
+The buttons behaviour will change based on the number of JSON objects provided in the `Data` field:
 
 | Number | Side Effects |
 |------  |-----------|
 |1       | None, simply calls an XHR request|
-|2       | Each click will additionally increment to the next data field,<br>when index 0 fires, a <font style='color:#00AA00;'>green</font> background will display on watch,<br>when index 1 fires, a <font style='color:#FF0055'>red</font> background will display on watch|
-|3+      |Each click will additionally increment to the next data field|
+|2       | Each JSON object will be used in a round robin fashion<br>when index 0 fires, a <font style='color:#00AA00;'>green</font> background will display on watch,<br>when index 1 fires, a <font style='color:#FF0055'>red</font> background will display on watch|
+|3+      |Each JSON object will be used in a round robin fashion|
 
-Examples:
+> **TIP:** See [Local Type](JSON%20Protocol.md#Local-Type) in the JSON Protocol documentation for example JSON objects
 
-1 data item:
-```json
-"up": {
-  "type": 0,
-  "method": "PUT",
-  "url": "tvcom/ir_key",
-  "headers": {},
-  "data": {"code": "vol_up"}
-}
-```
-2 data items:
-```json
-"up_hold": {
-  "type": 0,
-  "method": "PUT",
-  "url": "bulb",
-  "headers": {},
-  "data": [
-    {"code": "on"},
-    {"code": "off"}
-  ]
-}
-```
-3 data items:
-```json
-"mid": {
-  "type": 0,
-  "method": "PUT",
-  "url": "tvcom/input_select",
-  "headers": {},
-  "data": [
-    {"code": "hdmi_1"},
-    {"code": "hdmi_2"},
-    {"code": "hdmi_3"}
-  ]
-}
 
-```
-### Stateful Type
-```json
-"down": {
-  "type": 1,
-  "method": "",
-  "url": "",
-  "headers": {},
-  "data": [],
-  "status": {
-    "method": "",
-    "url": "",
-    "headers": {},
-    "data": {},
-    "variable": "",
-    "good": ,
-    "bad": 
-  }
-},
-```
-Stateful buttons are for endpoints that provide a status, so their current state can be derived. Some examples are a wifi bulb or a televisions power state.
+### Example
 
-The buttons behaviour will change based on the number of elements provided in the `data` key:
+![](resources/Configuration/section_button_action_example.png)
+
+## Button [Status]
+The status section contains fields that define a HTTP request and how to treat the response of the HTTP request. As with the Action section, responses with a HTTP status code `< 400` are assumed to have succeded.
+
+![](resources/Configuration/section_button_status.png)
+
+|Key          |Expected type|Description|
+|-------------|-------------|-----------|
+|Method       |`select`     |XHR Method |
+|URL          |`string`     |Partial or full url, see `Base URL` in the [global section](#global)|
+|Headers      |`Object`     |Optional headers to send alongside data, combined with `Headers` in the [global section](#global)|
+|Data        |`Objects[]` or `Object`  |One or more JSON objects to send to the endpoint|
+|variable  | `string` |A variable to extract from the response data, use dot and/or array notation to descend into a nested object|
+|good | `var` | If this matches the extracted `Variable`, display green background on watch|
+|bad | `var` | If this matches the extracted `Variable`, display red background on watch|
+> **TIP:** See [Stateful Type](JSON%20Protocol.md#Stateful-Type) in the JSON Protocol documentation for example JSON objects
+
+
+</br>The buttons behaviour will change based on the number of elements provided in the `Data` field:
 
 | Number | Side Effects |
 |------  |-----------|
-|1       | None, simply call an XHR request and then call an additional status XHR request|
-|2       | Each click will additionally increment to the next data field |
+|1       | None|
+|2       | Each JSON object will be used in a round robin fashion|
 
+### Example
 
-|Key          |Expected type|Description|
-|-------------|-------------|-----------|
-|type         |`number`     |Button Type|
-|method       |`string`     |XHR Method |
-|url          |`string`     |Partial or full url, see `base_url` in [global settings](#global-settings)|
-|headers      |`Object`     |Optional headers to send alongside data, combined with `headers` in [global settings](#global-settings)|
-|data        |`Objects[]` or `Object`  |One or more data object to send to the endpoint|
-|status.method       |`string`     |XHR status method |
-|status.url          |`string`     |Partial or full status url, see `base_url` in [global settings](#global-settings)|
-|status.headers      |`Object`     |Optional headers to send alongside data, combined with `headers` in [global settings](#global-settings)|
-|status.data        |`Object`  |A single object to send to the endpoint|
-|status.variable  | `string` |A variable to extract from the return data, use dot and/or array notation to descend into a nested object|
-|status.good | `var` | If this matches the extracted `status.variable`, display green background on watch|
-|status.bad | `var` | If this matches the extracted `status.variable`, display red background on watch|
+![](resources/Configuration/section_button_status_example.png)
 
-
-Examples:
-1 data item:
-```json
-"mid": {
-  "type": 1,
-  "method": "PUT",
-  "url": "wifi_bulb/bedroom",
-  "headers": {},
-  "data": {"code": "toggle"},
-  "status": {
-    "method": "PUT",
-    "url": "wifi_bulb/bedroom",
-    "headers": {},
-    "data": {"code": "status"},
-    "variable": "onoff",
-    "good": 1,
-    "bad": 0
-  }
-}
-```
-2 data items:
-```json
-"mid_hold": {
-  "type": 1,
-  "method": "PUT",
-  "url": "tvcom/power",
-  "headers": {},
-  "data": [
-    {"code": "on"},
-    {"code": "off"}
-  ],
-  "status": {
-    "method": "PUT",
-    "url": "tvcom/power",
-    "headers": {},
-    "data": {"code": "status"},
-    "variable": "status.power[0].onoff",
-    "good": "on",
-    "bad": "off"
-  }
-}
-
-```
-
-### Status-Only Type
-```json
-"mid": {
-  "type": 2,
-  "status": {
-    "method": "",
-    "url": "",
-    "headers": {},
-    "data": {},
-    "variable": "",
-    "good": ,
-    "bad": 
-  }
-},
-```
-Status only buttons are similar to stateful buttons, but they are intended for situations where you do not want to change anything but simply want to understand what state something is in. An Example may be if a computer is on or off.
-
-|Key          |Expected type|Description|
-|-------------|-------------|-----------|
-|type         |`number`     |Button Type|
-|status.method       |`string`     |XHR status method |
-|status.url          |`string`     |Partial or full status url, see `base_url` in [global settings](#global-settings)|
-|status.headers      |`Object`     |Optional headers to send alongside data, combined with `headers` in [global settings](#global-settings)|
-|status.data        |`Object`  |A single object to send to the endpoint|
-|status.variable  | `string` |A variable to extract from the return data, use dot and/or array notation to descend into a nested object|
-|status.good | `var` | If this matches the extracted `status.variable`, display green background on watch|
-|status.bad | `var` | If this matches the extracted `status.variable`, display red background on watch|
-
-Example:
-
-```json
-"mid": {
-  "type": 2,
-  "status": {
-    "method": "PUT",
-    "url": "tvcom/power",
-    "headers": {},
-    "data": {"code": "status"},
-    "variable": "status.power[0].onoff",
-    "good": "on",
-    "bad": "off"
-  }
-},
-```
-
-### Disabled Type
-```
-"down": {
-  "type": 3
-},
-```
-
-Button not in use.
-
-## Icon Keys
-
-The icon key system defines a standard set of icons which are compiled alongside the application. 
-
-Internally, icons are tracked via an `icon_key`. An `icon_key` is a SHA1 hash of either the ResourceID (in the case of a compiled icon) or the URL (in the case of a custom icon). The resultant `icon_key` is the first 8 characters of this SHA1 hash.
-
-The standard set of icons are defined as follows:
-
-|Key     |Label   |Icon |
-|--------|--------|-----|
-|c4ca4238|Default|![](resources/icons/default.png)|
-|c81e728d|Tv|![](resources/icons/tv.png)|
-|eccbc87e|Bulb|![](resources/icons/bulb.png)|
-|a87ff679|Monitor|![](resources/icons/monitor.png)|
-|e4da3b7f|Call|![](resources/icons/call.png)|
-|1679091c|Plus|![](resources/icons/plus.png)|
-|8f14e45f|Minus|![](resources/icons/minus.png)|
-|c9f0f895|Star|![](resources/icons/star.png)|
-|45c48cce|Power|![](resources/icons/power.png)|
-|d3d94468|Input|![](resources/icons/input.png)|
-|6512bd43|Mute|![](resources/icons/mute.png)|
-|c20ad4d7|Aspect|![](resources/icons/aspect.png)|
-|c51ce410|Plant|![](resources/icons/plant.png)|
-|aab32389|Mail|![](resources/icons/mail.png)|
-|9bf31c7f|Bolt|![](resources/icons/bolt.png)|
-|c74d97b0|Notification|![](resources/icons/notification.png)|
-|70efdf2e|Flame|![](resources/icons/flame.png)|
-|6f4922f4|Unlock|![](resources/icons/unlock.png)|
-|1f0e3dad|Lock|![](resources/icons/lock.png)|
-|98f13708|Droplet|![](resources/icons/droplet.png)|
-
-`icon_keys` can be configured for each tile in their respective [Payload](#payload) section.
-
-# Example JSON
-
-Fully constructed JSON objects can be pasted directly into the clay config 'JSON Manager' section. Example:
-
-```json
-{
-  "default_idx": 0,
-  "open_default": true,
-  "base_url": "https://cool.api/api/v1.0/",
-  "headers": {
-    "Content-Type": "application/json",
-    "Authorization": "Basic Tm9zZXkgb25lIGFyZW50IHlvdSA6KQ=="
-  },
-  "tiles": [{
-      "payload": {
-        "color": "#1c7d7a",
-        "highlight": "#1c817e",
-        "texts": [
-          "office",
-          "attic",
-          "bedroom",
-          "",
-          "hall",
-          "",
-          "upstairs"
-        ],
-        "icon_keys": [
-          "eccbc87e",
-          "eccbc87e",
-          "eccbc87e",
-          "",
-          "eccbc87e",
-          "",
-          "eccbc87e"
-        ]
-      },
-      "buttons": {
-        "up": {
-          "type": "1",
-          "method": "PUT",
-          "url": "meross/office",
-          "headers": {},
-          "data": {
-            "code": "toggle"
-          },
-          "status": {
-            "method": "PUT",
-            "url": "meross/office",
-            "headers": {},
-            "data": {
-              "code": "status"
-            },
-            "variable": "onoff",
-            "good": 1,
-            "bad": 0
-          }
-        },
-        "up_hold": {
-          "type": 1,
-          "method": "PUT",
-          "url": "meross/attic",
-          "headers": {},
-          "data": {
-            "code": "toggle"
-          },
-          "status": {
-            "method": "PUT",
-            "url": "meross/attic",
-            "headers": {},
-            "data": {
-              "code": "status"
-            },
-            "variable": "onoff",
-            "good": 1,
-            "bad": 0
-          }
-        },
-        "mid": {
-          "type": 1,
-          "method": "PUT",
-          "url": "meross/bedroom",
-          "headers": {},
-          "data": {
-            "code": "toggle"
-          },
-          "status": {
-            "method": "PUT",
-            "url": "meross/bedroom",
-            "headers": {},
-            "data": {
-              "code": "status"
-            },
-            "variable": "onoff",
-            "good": 1,
-            "bad": 0
-          }
-        },
-        "mid_hold": {
-          "type": 3
-        },
-        "down": {
-          "type": 1,
-          "method": "PUT",
-          "url": "meross/hall_up",
-          "headers": {},
-          "data": {
-            "code": "toggle"
-          },
-          "status": {
-            "method": "PUT",
-            "url": "meross/hall_up",
-            "headers": {},
-            "data": {
-              "code": "status"
-            },
-            "variable": "onoff",
-            "good": 1,
-            "bad": 0
-          }
-        },
-        "down_hold": {
-          "type": 3
-        }
-      }
-    },
-    {
-      "payload": {
-        "color": "#52037c",
-        "highlight": "#6e04a9",
-        "texts": [
-          "bulb",
-          "",
-          "lamp",
-          "",
-          "hall",
-          "",
-          "downstairs"
-        ],
-        "icon_keys": [
-          "eccbc87e",
-          "",
-          "eccbc87e",
-          "",
-          "eccbc87e",
-          "",
-          "eccbc87e"
-        ]
-      },
-      "buttons": {
-        "up": {
-          "type": 1,
-          "method": "PUT",
-          "url": "meross/livingroom",
-          "headers": {},
-          "data": {
-            "code": "toggle"
-          },
-          "status": {
-            "method": "PUT",
-            "url": "meross/livingroom",
-            "headers": {},
-            "data": {
-              "code": "status"
-            },
-            "variable": "onoff",
-            "good": 1,
-            "bad": 0
-          }
-        },
-        "up_hold": {
-          "type": 3
-        },
-        "mid": {
-          "type": 1,
-          "method": "PUT",
-          "url": "meross/livingroom_lamp",
-          "headers": {},
-          "data": {
-            "code": "toggle"
-          },
-          "status": {
-            "method": "PUT",
-            "url": "meross/livingroom_lamp",
-            "headers": {},
-            "data": {
-              "code": "status"
-            },
-            "variable": "onoff",
-            "good": 1,
-            "bad": 0
-          }
-        },
-        "mid_hold": {
-          "type": 3
-        },
-        "down": {
-          "type": 1,
-          "method": "PUT",
-          "url": "meross/hall_down",
-          "headers": {},
-          "data": {
-            "code": "toggle"
-          },
-          "status": {
-            "method": "PUT",
-            "url": "meross/hall_down",
-            "headers": {},
-            "data": {
-              "code": "status"
-            },
-            "variable": "onoff",
-            "good": 1,
-            "bad": 0
-          }
-        },
-        "down_hold": {
-          "type": 3
-        }
-      }
-    },
-    {
-      "payload": {
-        "color": "#000000",
-        "highlight": "#FFFFFF",
-        "texts": [
-          "power",
-          "vol up",
-          "input",
-          "mute",
-          "aspect",
-          "vol down",
-          "tv"
-        ],
-        "icon_keys": [
-          "45c48cce",
-          "1679091c",
-          "d3d94468",
-          "6512bd43",
-          "c20ad4d7",
-          "8f14e45f",
-          "c81e728d"
-        ]
-      },
-      "buttons": {
-        "up": {
-          "type": 1,
-          "method": "PUT",
-          "url": "tvcom/ir_key",
-          "headers": {},
-          "data": {
-            "code": "power"
-          },
-          "status": {
-            "method": "PUT",
-            "url": "tvcom/power",
-            "headers": {},
-            "data": {
-              "code": "status"
-            },
-            "variable": "status",
-            "good": "on",
-            "bad": "off"
-          }
-        },
-        "up_hold": {
-          "type": 0,
-          "method": "PUT",
-          "url": "tvcom/volume",
-          "headers": {},
-          "variable": "code",
-          "data": {
-            "code": "+5"
-          }
-        },
-        "mid": {
-          "type": 0,
-          "method": "PUT",
-          "url": "tvcom/ir_key",
-          "headers": {},
-          "data": {
-            "code": "input"
-          }
-        },
-        "mid_hold": {
-          "type": 0,
-          "method": "PUT",
-          "url": "tvcom/ir_key",
-          "headers": {},
-          "data": {
-            "code": "mute"
-          }
-        },
-        "down": {
-          "type": 0,
-          "method": "PUT",
-          "url": "tvcom/ir_key",
-          "headers": {},
-          "data": {
-            "code": "ratio"
-          }
-        },
-        "down_hold": {
-          "type": 0,
-          "method": "PUT",
-          "url": "tvcom/volume",
-          "headers": {},
-          "variable": "code",
-          "data": {
-            "code": "-5"
-          }
-        }
-      }
-    },
-    {
-      "payload": {
-        "color": "#FF5500",
-        "highlight": "#FFAA00",
-        "texts": [
-          "pc status",
-          "pc",
-          "laptop status",
-          "laptop",
-          "phone finder",
-          "",
-          "devices"
-        ],
-        "icon_keys": [
-          "a87ff679",
-          "45c48cce",
-          "a87ff679",
-          "45c48cce",
-          "e4da3b7f",
-          "",
-          "a87ff679"
-        ]
-      },
-      "buttons": {
-        "up": {
-          "type": 2,
-          "status": {
-            "method": "PUT",
-            "url": "pc",
-            "headers": {},
-            "data": {
-              "code": "status"
-            },
-            "variable": "status",
-            "good": "on",
-            "bad": "off"
-          }
-        },
-        "up_hold": {
-          "type": 0,
-          "method": "PUT",
-          "url": "pc",
-          "headers": {},
-          "data": {
-            "code": "power"
-          }
-        },
-        "mid": {
-          "type": 2,
-          "status": {
-            "method": "PUT",
-            "url": "laptop",
-            "headers": {},
-            "data": {
-              "code": "status"
-            },
-            "variable": "status",
-            "good": "on",
-            "bad": "off"
-          }
-        },
-        "mid_hold": {
-          "type": 0,
-          "method": "PUT",
-          "url": "laptop",
-          "headers": {},
-          "data": {
-            "code": "power"
-          }
-        },
-        "down": {
-          "type": 0,
-          "method": "PUT",
-          "url": "alert",
-          "headers": {},
-          "data": {
-            "message": "find_phone"
-          }
-        },
-        "down_hold": {
-          "type": 3
-        }
-      }
-    }
-  ]
-}
-```

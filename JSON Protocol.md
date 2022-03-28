@@ -232,7 +232,7 @@ Examples:
   }
 },
 ```
-Stateful buttons are for endpoints that provide a status, so their current state can be derived. Some examples are a wifi bulb or a televisions power state.
+Stateful buttons are great for changing the state of something (e.g toggle a lightbulb) and then understanding the status of that endpoint after you changed its state. Some examples are a wifi bulb or a televisions power state.
 
 The buttons behaviour will change based on the number of elements provided in the `data` key:
 
@@ -317,7 +317,7 @@ Examples:
   }
 },
 ```
-Status only buttons are similar to stateful buttons, but they are intended for situations where you do not want to change anything but simply want to understand what state something is in. An Example may be if a computer is on or off.
+Status only buttons are similar to stateful buttons, but they are intended for situations where you do not want to change an endpoints state but simply want to understand what state that endpoint is in. An Example may be if a computer is on or off.
 
 |Key          |Expected type|Description|
 |-------------|-------------|-----------|
