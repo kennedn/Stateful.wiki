@@ -44,7 +44,7 @@ The tile section contains fields that describe a tile entry in the watch app:
 ![](resources/Configuration/section_tile_example.png)
 
 ### Notes
-The `Tile Selection` field has two special functions, `Add Tile` and `Remove Tile`. On iOS the settings page must be re-opened manually after triggering either function (see [iOS Known Issues](Known%20Issues.md#Settings-page-does-not-reopen))
+The `Tile Selection` field has two special functions, `Add Tile` and `Remove Tile`. On iOS the settings page must be re-opened manually after triggering either function (see [iOS Known Issues](Known%20Issues#Settings-page-does-not-reopen))
 
 
 ## Payload
