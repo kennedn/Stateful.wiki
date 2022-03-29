@@ -57,5 +57,10 @@ The custom icon feature is experimental and mileage may vary. The reason for suc
 
 ### Workaround
 
-Submit a smaller icon image. Each submitted image is internally resized to 18x18 pixels, so it is advisable to submit an icon as close to these dimensions as possible.
+Submit a smaller icon image. The following specification is advised for best results:
+|Param|Value|
+|-----|-----|
+|Width|18   |
+|Height|18  |
+|Color Type| RGBA|
 
