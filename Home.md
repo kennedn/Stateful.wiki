@@ -5,10 +5,9 @@
 
 > **TIP:**  Coming straight from the settings page? Head on over to [Configuration](Configuration) to get started.
 
-</br>
+
 `Stateful` is a Pebble watchapp designed to control RESTful API's with minimal clicks. 
-</br>
-</br>
+
 
 ![](resources/Home/example1.png)
 ![](resources/Home/example2.png)
