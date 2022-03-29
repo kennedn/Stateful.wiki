@@ -39,7 +39,7 @@ Multiple tiles can coexist. There is a menu system which allows navigation betwe
 </thead>
 <tbody>
 <tr>
-<td rowspan="4">
+<td rowspan="4" style="min-width:144px">
 <img src="resources/Home/menuing_menu.gif"></img>
 </td>
 <td>Up</td>
@@ -76,7 +76,7 @@ Multiple tiles can coexist. There is a menu system which allows navigation betwe
 </thead>
 <tbody>
 <tr>
-<td rowspan="6">
+<td rowspan="6" style="min-width:144px">
 <img src="resources/Home/menuing_tile.gif"></img>
 </td>
 <td>Up</td>
