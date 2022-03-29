@@ -1,7 +1,5 @@
 
-> **URL:** https://github.com/kennedn/stateful/wiki
-![](resources/Home/banner-2.png)
-
+<a href='https://github.com/kennedn/stateful/wiki'>![](resources/Home/banner-2.png)</a>
 
 > **TIP:**  Coming straight from the settings page? Head on over to [Configuration](Configuration) to get started.
 
