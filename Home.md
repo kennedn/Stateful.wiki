@@ -1,6 +1,6 @@
 
 > **URL:** https://github.com/kennedn/stateful/wiki
-![](resources/Home/banner-wiki.png)
+![](resources/Home/banner-2.png)
 
 
 > **TIP:**  Coming straight from the settings page? Head on over to [Configuration](Configuration) to get started.
