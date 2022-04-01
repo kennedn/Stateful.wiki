@@ -170,8 +170,8 @@ Local buttons are specifically for endpoints that cannot provide a status or whe
 | Number | Side Effects |
 |------  |-----------|
 |1       | None, simply calls an XHR request|
-|2       | Each click will additionally increment to the next data field,<br>when index 0 fires, a <font style='color:#00AA00;'>green</font> background will display on watch,<br>when index 1 fires, a <font style='color:#FF0055'>red</font> background will display on watch|
-|3+      |Each click will additionally increment to the next data field|
+|2       | Each JSON object will be used in a round robin fashion<br>when index 0 fires, a <font style='color:#00AA00;'>green</font> background will display on watch,<br>when index 1 fires, a <font style='color:#FF0055'>red</font> background will display on watch|
+|3+      |Each JSON object will be used in a round robin fashion|
 
 Examples:
 
@@ -238,8 +238,8 @@ The buttons behaviour will change based on the number of elements provided in th
 
 | Number | Side Effects |
 |------  |-----------|
-|1       | None, simply call an XHR request and then call an additional status XHR request|
-|2       | Each click will additionally increment to the next data field |
+|1       | None|
+|2       | Each JSON object will be used in a round robin fashion|
 
 
 |Key          |Expected type|Description|
