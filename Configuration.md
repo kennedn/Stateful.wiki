@@ -15,7 +15,7 @@ The `Stateful` settings page is split up into several distinct sections, most of
   - [Example](#example-5)
 ## Global 
 
-The global section contains top level fields that affect every tile or modify general app behaviour in some way.
+The global section contains top level fields that affect every tile or modify general app behavior in some way.
 
 ![](resources/Configuration/section_global.png)
 
@@ -86,7 +86,7 @@ Depending on the value of `Button Type`, additional sections will appear and req
 
 ## Button [Action]
 
-The action section contains fields that define a simple HTTP request. No response checking is performed, responses with a HTTP status code `< 400` are assumed to have succeded.
+The action section contains fields that define a simple HTTP request. No response checking is performed, responses with a HTTP status code `< 400` are assumed to have succeeded.
 
 ![](resources/Configuration/section_button_action.png)
 
@@ -113,14 +113,14 @@ The buttons behavior will change based on the number of JSON objects provided in
 ![](resources/Configuration/section_button_action_example.png)
 
 ## Button [Status]
-The status section contains fields that define a HTTP request and how to treat the response of the HTTP request. As with the Action section, responses with a HTTP status code `< 400` are assumed to have succeded.
+The status section contains fields that define a HTTP request and how to treat the response of the HTTP request. As with the Action section, responses with a HTTP status code `< 400` are assumed to have succeeded.
 
 ![](resources/Configuration/section_button_status.png)
 
 |Key          |Expected type|Description|
 |-------------|-------------|-----------|
 |Method       |`select`     |XHR Method |
-|URL          |`string`     |Partial or full url, see `Base URL` in the [global section](#global)|
+|URL          |`string`     |Partial or full URL, see `Base URL` in the [global section](#global)|
 |Headers      |`Object`     |Optional headers to send alongside data, combined with `Headers` in the [global section](#global)|
 |Data        |`Objects[]` or `Object`  |One or more JSON objects to send to the endpoint|
 |variable  | `string` |A variable to extract from the response data, use dot and/or array notation to descend into a nested object|
@@ -157,7 +157,7 @@ The JSON Manager can be used to export the current tile configuration or import 
 
 ## Icon Manger
 
-The Icon manager is an **_experimental feature_** that allows for the import of external icons, extending the [defualt list of available icons](JSON%20Protocol#icon-keys).
+The Icon manager is an **_experimental feature_** that allows for the import of external icons, extending the [default list of available icons](JSON%20Protocol#icon-keys).
 
 The specified URL must resolve to a .PNG file. The following specification is advised for best results:
 |Param|Value|
