@@ -131,7 +131,7 @@ Example:
 
 The `buttons` object consists of 6 buttons. Each of these specifies the values required to call a REST endpoint for a specific click. 
 
-`up`, `mid` and `down` are accessible immediatly after entering a given tile, `up_hold`, `mid_hold` and `down_hold` are 'swapped in' when `mid` is long-pressed, this can be done any number of times to toggle between the two sets.
+`up`, `mid` and `down` are accessible immediately after entering a given tile, `up_hold`, `mid_hold` and `down_hold` are 'swapped in' when `mid` is long-pressed, this can be done any number of times to toggle between the two sets.
 
 There are four types of button:
 
@@ -155,17 +155,17 @@ There are four types of button:
   "data": [],
 },
 ```
-Local buttons are specifically for endpoints that cannot provide a status or where it does not make sense to request a status. Some examples may be turning the volume up on a tv or triggering an infrared bulb that cannot describe what state it is in.
+Local buttons are specifically for endpoints that cannot provide a status or where it does not make sense to request a status. Some examples may be turning the volume up on a TV or triggering an infrared bulb that cannot describe what state it is in.
 
 |Key          |Expected type|Description|
 |-------------|-------------|-----------|
 |type         |`number`     |Button Type|
 |method       |`string`     |XHR Method |
-|url          |`string`     |Partial or full url, see `base_url` in [global settings](#global-settings)|
+|url          |`string`     |Partial or full URL, see `base_url` in [global settings](#global-settings)|
 |headers      |`Object`     |Optional headers to send alongside data, combined with `headers` in [global settings](#global-settings)|
 |data        |`Objects[]` or `Object`  |One or more data object to send to the endpoint|
 
-<br>The buttons behaviour will change based on the number of elements provided in the `data` key:
+<br>The buttons behavior will change based on the number of elements provided in the `data` key:
 
 | Number | Side Effects |
 |------  |-----------|
@@ -232,9 +232,9 @@ Examples:
   }
 },
 ```
-Stateful buttons are great for changing the state of something (e.g toggle a lightbulb) and then understanding the status of that endpoint after you changed its state. Some examples are a wifi bulb or a televisions power state.
+Stateful buttons are great for changing the state of something (e.g toggle a light bulb) and then understanding the status of that endpoint after you changed its state. Some examples are a WiFi bulb or a televisions power state.
 
-The buttons behaviour will change based on the number of elements provided in the `data` key:
+The buttons behavior will change based on the number of elements provided in the `data` key:
 
 | Number | Side Effects |
 |------  |-----------|
@@ -246,11 +246,11 @@ The buttons behaviour will change based on the number of elements provided in th
 |-------------|-------------|-----------|
 |type         |`number`     |Button Type|
 |method       |`string`     |XHR Method |
-|url          |`string`     |Partial or full url, see `base_url` in [global settings](#global-settings)|
+|url          |`string`     |Partial or full URL, see `base_url` in [global settings](#global-settings)|
 |headers      |`Object`     |Optional headers to send alongside data, combined with `headers` in [global settings](#global-settings)|
 |data        |`Objects[]` or `Object`  |One or more data object to send to the endpoint|
 |status.method       |`string`     |XHR status method |
-|status.url          |`string`     |Partial or full status url, see `base_url` in [global settings](#global-settings)|
+|status.url          |`string`     |Partial or full status URL, see `base_url` in [global settings](#global-settings)|
 |status.headers      |`Object`     |Optional headers to send alongside data, combined with `headers` in [global settings](#global-settings)|
 |status.data        |`Object`  |A single object to send to the endpoint|
 |status.variable  | `string` |A variable to extract from the return data, use dot and/or array notation to descend into a nested object|
@@ -323,7 +323,7 @@ Status only buttons are similar to stateful buttons, but they are intended for s
 |-------------|-------------|-----------|
 |type         |`number`     |Button Type|
 |status.method       |`string`     |XHR status method |
-|status.url          |`string`     |Partial or full status url, see `base_url` in [global settings](#global-settings)|
+|status.url          |`string`     |Partial or full status URL, see `base_url` in [global settings](#global-settings)|
 |status.headers      |`Object`     |Optional headers to send alongside data, combined with `headers` in [global settings](#global-settings)|
 |status.data        |`Object`  |A single object to send to the endpoint|
 |status.variable  | `string` |A variable to extract from the return data, use dot and/or array notation to descend into a nested object|
