@@ -97,7 +97,7 @@ The action section contains fields that define a simple HTTP request. No respons
 |Headers      |`Object`     |Optional headers to send alongside data, combined with `Headers` in the [global section](#global)|
 |Data        |`Objects[]` or `Object`  |One or more JSON objects to send to the endpoint|
 
-The buttons behaviour will change based on the number of JSON objects provided in the `Data` field:
+The buttons behavior will change based on the number of JSON objects provided in the `Data` field:
 
 | Number | Side Effects |
 |------  |-----------|
@@ -129,7 +129,7 @@ The status section contains fields that define a HTTP request and how to treat t
 > **TIP:** See [Stateful Type](JSON%20Protocol#Stateful-Type) in the JSON Protocol documentation for example JSON objects
 
 
-</br>The buttons behaviour will change based on the number of elements provided in the `Data` field:
+</br>The buttons behavior will change based on the number of elements provided in the `Data` field:
 
 | Number | Side Effects |
 |------  |-----------|
