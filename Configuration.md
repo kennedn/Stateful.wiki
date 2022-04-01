@@ -74,10 +74,10 @@ Depending on the value of `Button Type`, additional sections will appear and req
 
 |Button Type  |Additional Sections        |Description|
 |-------------|-------------|-----------|
-|[Local](JSON%20Protocol.md#local-type)        |[`Action`](#Button-[Action])            |Sends a HTTP request to an endpoint|
-|[Status Only](JSON%20Protocol.md#status-only-type)  |[`Status`](#Button-[Status])             |Sends a HTTP request to an endpoint and process response data to determine state |
-|[Stateful](JSON%20Protocol.md#stateful-type)     |[`Action`](#Button-[Action]) [`Status`](#Button-[Status])            |Combines the functionality of the `Local` and `Status Only` types. Changes an endpoints state via a `Local` HTTP request and then processes the response data of a `Status` HTTP request to determine state |
-|[Disabled](JSON%20Protocol.md#disabled-type)|N/A            |Disables the buttons functionality|
+|[Local](JSON%20Protocol#local-type)        |[`Action`](#Button-[Action])            |Sends a HTTP request to an endpoint|
+|[Status Only](JSON%20Protocol#status-only-type)  |[`Status`](#Button-[Status])             |Sends a HTTP request to an endpoint and process response data to determine state |
+|[Stateful](JSON%20Protocol#stateful-type)     |[`Action`](#Button-[Action]) [`Status`](#Button-[Status])            |Combines the functionality of the `Local` and `Status Only` types. Changes an endpoints state via a `Local` HTTP request and then processes the response data of a `Status` HTTP request to determine state |
+|[Disabled](JSON%20Protocol#disabled-type)|N/A            |Disables the buttons functionality|
 > **TIP**: Click a link in the `Button Type` Column to be taken to more detailed information on each type
 
 ### Example
@@ -105,7 +105,7 @@ The buttons behaviour will change based on the number of JSON objects provided i
 |2       | Each JSON object will be used in a round robin fashion<br>when index 0 fires, a <font style='color:#00AA00;'>green</font> background will display on watch,<br>when index 1 fires, a <font style='color:#FF0055'>red</font> background will display on watch|
 |3+      |Each JSON object will be used in a round robin fashion|
 
-> **TIP:** See [Local Type](JSON%20Protocol.md#Local-Type) in the JSON Protocol documentation for example JSON objects
+> **TIP:** See [Local Type](JSON%20Protocol#Local-Type) in the JSON Protocol documentation for example JSON objects
 
 
 ### Example
@@ -126,7 +126,7 @@ The status section contains fields that define a HTTP request and how to treat t
 |variable  | `string` |A variable to extract from the response data, use dot and/or array notation to descend into a nested object|
 |good | `var` | If this matches the extracted `Variable`, display green background on watch|
 |bad | `var` | If this matches the extracted `Variable`, display red background on watch|
-> **TIP:** See [Stateful Type](JSON%20Protocol.md#Stateful-Type) in the JSON Protocol documentation for example JSON objects
+> **TIP:** See [Stateful Type](JSON%20Protocol#Stateful-Type) in the JSON Protocol documentation for example JSON objects
 
 
 </br>The buttons behaviour will change based on the number of elements provided in the `Data` field:
@@ -157,7 +157,7 @@ The JSON Manager can be used to export the current tile configuration or import 
 
 ## Icon Manger
 
-The Icon manager is an **_experimental feature_** that allows for the import of external icons, extending the [defualt list of available icons](JSON%20Protocol.md#icon-keys).
+The Icon manager is an **_experimental feature_** that allows for the import of external icons, extending the [defualt list of available icons](JSON%20Protocol#icon-keys).
 
 The specified URL must resolve to a .PNG file. The following specification is advised for best results:
 |Param|Value|
