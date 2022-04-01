@@ -1,7 +1,7 @@
 The `Stateful` settings page is split up into several distinct sections, most of these sections are concerned with keying data that will be used in the watch app and to perform REST calls. 
 
 - [JSON Manager](#json-manager)
-- [Icon Manger](#icon-manger)
+- [Icon Manager](#icon-manager)
 - [Global](#global)
 - [Tile](#tile)
 - [Button](#button)
@@ -150,7 +150,7 @@ The JSON Manager can be used to export the current tile configuration or import 
 |Import |`button`    |Attempts to import whatever config is present in the `JSON` field|
 
 
-## Icon Manger
+## Icon Manager
 
 The Icon manager is an **_experimental feature_** that allows for the import of external icons, extending the [default list of available icons](JSON%20Protocol#icon-keys).
 
