@@ -6,7 +6,7 @@
 
 # Description
 
-`Stateful` is a Pebble watchapp designed to control RESTful API's with minimal clicks. 
+`Stateful` is a Pebble watch app designed to control RESTful API's with minimal clicks. 
 
 
 ![](resources/Home/example1.png)
