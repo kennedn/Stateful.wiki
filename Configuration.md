@@ -1,18 +1,13 @@
 The `Stateful` settings page is split up into several distinct sections, most of these sections are concerned with keying data that will be used in the watch app and to perform REST calls. 
 
 - [Global](#global)
-  - [Example](#example)
 - [Tile](#tile)
-  - [Example](#example-1)
 - [Button](#button)
-  - [Example](#example-2)
 - [Button [Action]](#button-action)
-  - [Example](#example-3)
 - [Button [Status]](#button-status)
-  - [Example](#example-4)
 - [JSON Manager](#json-manager)
 - [Icon Manger](#icon-manger)
-  - [Example](#example-5)
+
 ## Global 
 
 The global section contains top level fields that affect every tile or modify general app behavior in some way.
