@@ -75,8 +75,8 @@ Depending on the value of `Button Type`, additional sections will appear and req
 |Button Type  |Additional Sections        |Description|
 |-------------|-------------|-----------|
 |[Local](JSON%20Protocol.md#local-type)        |[`Action`](#Button-[Action])            |Sends a HTTP request to an endpoint|
-|[Status Only](JSON%20Protocol.md#status-only-type)  |[`Status`](#Button-[Status])             |Sends a HTTP request to an endpoint and derives a status from the response |
-|[Stateful](JSON%20Protocol.md#stateful-type)     |[`Action`](#Button-[Action]) [`Status`](#Button-[Status])            |Combines the functionality of the `Local` and `Status Only` types. Allows for an endpoints state to be changed via an initial HTTP request and then for a status to be derived via an additional HTTP request|
+|[Status Only](JSON%20Protocol.md#status-only-type)  |[`Status`](#Button-[Status])             |Sends a HTTP request to an endpoint and process response data to determine state |
+|[Stateful](JSON%20Protocol.md#stateful-type)     |[`Action`](#Button-[Action]) [`Status`](#Button-[Status])            |Combines the functionality of the `Local` and `Status Only` types. Changes an endpoints state via a `Local` HTTP request and then processes the response data of a `Status` HTTP request to determine state |
 |[Disabled](JSON%20Protocol.md#disabled-type)|N/A            |Disables the buttons functionality|
 > **TIP**: Click a link in the `Button Type` Column to be taken to more detailed information on each type
 
