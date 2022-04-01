@@ -1,12 +1,12 @@
 The `Stateful` settings page is split up into several distinct sections, most of these sections are concerned with keying data that will be used in the watch app and to perform REST calls. 
 
+- [JSON Manager](#json-manager)
+- [Icon Manger](#icon-manger)
 - [Global](#global)
 - [Tile](#tile)
 - [Button](#button)
 - [Button [Action]](#button-action)
 - [Button [Status]](#button-status)
-- [JSON Manager](#json-manager)
-- [Icon Manger](#icon-manger)
 
 ## Global 
 
