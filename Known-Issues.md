@@ -1,11 +1,11 @@
 # Pebble Original does not support custom icons
 ### Issue
 
-Custom icon's do not appear when using a Pebble Original
+Custom icon's do not appear when using a Pebble Original (Aplite)
 
 ### Reason 
 
-Due to memory constriants on the Original Pebble, custom icons are disabled on the platform.
+Due to memory constraints on Aplite, custom icons are disabled on the platform.
 
 ### Workaround
 
@@ -15,7 +15,7 @@ None
 
 ### Issue
 
-When a button is clicked on the watchapp, it takes a long time to be actioned phone-side.
+When a button is clicked on the watch app, it takes a long time to be actioned phone-side.
 
 ### Reason 
 
@@ -39,7 +39,7 @@ When performing any of the following actions, the settings page does not reopen:
 
 ### Reason
 
-Interally this is due to subsequent calls to `Pebble.openURL()` not being honoured in the iOS SDK. 
+Internally this is due to subsequent calls to `Pebble.openURL()` not being honored in the iOS SDK. 
 
 ### Workaround
 
