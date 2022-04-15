@@ -46,7 +46,7 @@ The tile section contains fields that allow for the keying of one or more tile o
 
 ![](resources/Configuration/section_tile_example.png)
 
-> **_NOTE:_**: The `Tile Selection` field has two special functions, `Add Tile` and `Remove Tile`. On iOS the settings page must be re-opened manually after triggering each function (see [iOS Known Issues](Known%20Issues#Settings-page-does-not-reopen)).
+> **_NOTE:_**: The `Tile Selection` field has two special functions, `Add Tile` and `Remove Tile`. On iOS the settings page must be re-opened manually after triggering each function (see [iOS Known Issues](Known%20Issues#settings-page-does-not-reopen)).
 
 
 
@@ -171,9 +171,9 @@ The specified URL must resolve to a .PNG file. The following specification is ad
 |Submit |`button`    |Submits a request to import the PNG file defined in the `URL` field|
 
 
-> **_NOTE:_**: The `Custom Icons` field has two special functions, `Add Icon` and `Remove Icon`. On iOS the settings page must be re-opened manually after triggering each function (see the [known issue](Known%20Issues#Settings-page-does-not-reopen)).
+> **_NOTE:_**: The `Custom Icons` field has two special functions, `Add Icon` and `Remove Icon`. On iOS the settings page must be re-opened manually after triggering each function (see the [known issue](Known%20Issues#settings-page-does-not-reopen)).
 > 
-> **_NOTE:_**: The `Icon Manager` section does not appear on Pebble Original (Aplite) devices (see the [known issue](Known%20Issues#Pebble-Original-(Aplite)-does-not-support-custom-icons)).
+> **_NOTE:_**: The `Icon Manager` section does not appear on Pebble Original (Aplite) devices (see the [known issue](Known%20Issues#pebble-original-aplite-does-not-support-custom-icons)).
 
 ### Example
 
