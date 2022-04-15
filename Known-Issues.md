@@ -1,4 +1,4 @@
-# Pebble Original does not support custom icons
+# Pebble Original (Aplite) does not support custom icons
 ### Issue
 
 Custom icon's do not appear when using a Pebble Original (Aplite)
