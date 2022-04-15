@@ -173,7 +173,7 @@ The specified URL must resolve to a .PNG file. The following specification is ad
 
 > **_NOTE:_**: The `Custom Icons` field has two special functions, `Add Icon` and `Remove Icon`. On iOS the settings page must be re-opened manually after triggering each function (see the [known issue](Known%20Issues#Settings-page-does-not-reopen)).
 > 
-> **_NOTE:_**: The `Icon Manager` section does not appear on Pebble Original devices (see the [known issue](Known%20Issues#Pebble-Original-does-not-support-custom-icons)).
+> **_NOTE:_**: The `Icon Manager` section does not appear on Pebble Original (Aplite) devices (see the [known issue](Known%20Issues#Pebble-Original-(Aplite)-does-not-support-custom-icons)).
 
 ### Example
 
