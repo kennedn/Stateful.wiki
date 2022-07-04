@@ -26,6 +26,8 @@ The general structure of the 'tiles' object is [Global Metadata](#global-metadat
 {
   "default_idx": 0, 
   "open_default": false,
+  "debug_logging": false,
+  "tile_globals": false,
   "base_url": "",
   "headers": {},
   "tiles": []
@@ -36,6 +38,8 @@ The general structure of the 'tiles' object is [Global Metadata](#global-metadat
 |-------------|-------------|-----------|
 |default_idx  |`number`     |Configures which menu item is initially selected when the app is started|
 |open_default |`boolean`    |Automatically enters the selected menu item when the app starts|
+|debug_logging |`boolean`    |Turn debug logging on or off in configuration menu (see [Debug Logging](Configuration#debug-logging))|
+|tile_globals |`boolean`    |Change whether Base URL and Global Headers are set globally or per tile in configuration menu (see [Per Tile Globals](Configuration#per-tile-globals))|
 |base_url     |`string`     |Prepended to all tile defined URLs|
 |headers      |`Object`     |Combined with any tile defined headers|
 |tiles        |`Objects[]`  |An array of tile objects, see [Tiles](#tiles)|
@@ -46,7 +50,8 @@ Example:
 {
   "default_idx": 0, 
   "open_default": true,
-  "keep_alive": true,
+  "debug_logging": false,
+  "tile_globals": false,
   "base_url": "https://cool.api/api/v1.0/",
   "headers": {
     "Content-Type": "application/json",
@@ -397,6 +402,8 @@ Fully constructed JSON objects can be pasted directly into the clay config 'JSON
 {
   "default_idx": 0,
   "open_default": true,
+  "debug_logging": false,
+  "tile_globals": false,
   "base_url": "https://cool.api/api/v1.0/",
   "headers": {
     "Content-Type": "application/json",

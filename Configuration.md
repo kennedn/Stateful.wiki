@@ -1,14 +1,22 @@
 The `Stateful` settings page is split up into several distinct sections, most of these sections are concerned with keying data that will be used in the watch app and to perform REST calls. 
 
+- [Global](#global)
+  - [Example](#example)
+- [Tile](#tile)
+  - [Example](#example-1)
+- [Button](#button)
+  - [Example](#example-2)
+- [Button [Action]](#button-action)
+  - [Example](#example-3)
+- [Button [Status]](#button-status)
+  - [Example](#example-4)
+- [Debug Logging](#debug-logging)
+  - [Example](#example-5)
 - [JSON Manager](#json-manager)
 - [Icon Manager](#icon-manager)
-- [Global](#global)
-- [Tile](#tile)
-- [Button](#button)
-- [Button [Action]](#button-action)
-- [Button [Status]](#button-status)
+  - [Example](#example-6)
 
-## Global 
+# Global 
 
 The global section contains top level fields that affect every tile or modify general app behavior in some way.
 
@@ -19,15 +27,16 @@ The global section contains top level fields that affect every tile or modify ge
 |-------------|-------------|-----------|
 |Default Index|`select`     |Defines which menu item is highlighted on app open|
 |Open Default |`bool`    |Starts inside the highlighted menu item on app open |
-|Base URL     |`string`     |All other `URL` definitions in later sections have this value prepended|
-|Global Headers      |`Object`     |Values are combined with any other `header` definition in later sections|
+|<div id=per-tile-globals></div>Per Tile Globals|`bool`|Change whether Base URL and Global Headers are set globally or per tile|
+|Base URL     |`string`     |All other `URL` definitions in later sections have this value prepended (Visible when [Per Tile Globals](#per-tile-globals) set to `false`) |
+|Global Headers      |`Object`     |Values are combined with any other `header` definition in later sections (Visible when [Per Tile Globals](#per-tile-globals) set to `false`)|
 
-### Example
+## Example
 
 ![](resources/Configuration/section_global_example.png)
 
 
-## Tile
+# Tile
 
 The tile section contains fields that allow for the keying of one or more tile objects:
 
@@ -37,11 +46,13 @@ The tile section contains fields that allow for the keying of one or more tile o
 |-------------|-------------|-----------|
 |Tile Selection|`select`   |Selects which tile to edit. Also controls tile  addition and deletion|
 |Name        |`string`   |The display name of the tile in app|
+|Base URL     |`string`     |`URL` definitions inside the scope of this tile will have this value prepended (Visible when [Per Tile Globals](#per-tile-globals) set to `true`) |
+|Common Headers      |`Object`     |Values are combined with any other `header` definition in the scope of this tile (Visible when [Per Tile Globals](#per-tile-globals) set to `true`)|
 |Color        |`color` |The primary color of the tile|
 |Highlight    |`color`    |The secondary color of the tile|
 |Icon    |`select`   |The display icon of the tile in app|
 
-### Example
+## Example
 
 
 ![](resources/Configuration/section_tile_example.png)
@@ -50,7 +61,7 @@ The tile section contains fields that allow for the keying of one or more tile o
 
 
 
-## Button
+# Button
 
 The button section contains fields that allow for the keying of 6 individual buttons per tile. Each button entry contains fields that describe how their REST call operates and how they appear in app.
 
@@ -75,11 +86,11 @@ Depending on the value of `Button Type`, additional sections will appear and req
 |[Disabled](JSON%20Protocol#disabled-type)|N/A            |Disables the buttons functionality|
 > **TIP**: Click a link in the `Button Type` Column to be taken to more detailed information on each type
 
-### Example
+## Example
 ![](resources/Configuration/section_button_example.png)
 
 
-## Button [Action]
+# Button [Action]
 
 The action section contains fields that define a simple HTTP request. No response checking is performed, responses with a HTTP status code `< 400` are assumed to have succeeded.
 
@@ -103,11 +114,11 @@ The buttons behavior will change based on the number of JSON objects provided in
 > **TIP:** See [Local Type](JSON%20Protocol#Local-Type) in the JSON Protocol documentation for example JSON objects
 
 
-### Example
+## Example
 
 ![](resources/Configuration/section_button_action_example.png)
 
-## Button [Status]
+# Button [Status]
 The status section contains fields that define a HTTP request and how to treat the response of the HTTP request. As with the Action section, responses with a HTTP status code `< 400` are assumed to have succeeded.
 
 ![](resources/Configuration/section_button_status.png)
@@ -131,12 +142,20 @@ The status section contains fields that define a HTTP request and how to treat t
 |1       | None|
 |2       | Each JSON object will be used in a round robin fashion|
 
-### Example
+## Example
 
 ![](resources/Configuration/section_button_status_example.png)
 
+# Debug Logging
+The debug logging section can be used to debug the HTTP requests being made from within the application. When enabled, any HTTP logs produced in app on the back of button clicks (since last submit) will become available to view in the configuration menu.
 
-## JSON Manager
+![](resources/Configuration/section_debug.png)
+
+## Example
+
+![](resources/Configuration/section_debug_example.png)
+
+# JSON Manager
 
 The JSON Manager can be used to export the current tile configuration or import previously saved configuration. See [JSON Protocol](JSON%20Protocol) for detailed information on the construction of this object.
 
@@ -150,7 +169,7 @@ The JSON Manager can be used to export the current tile configuration or import 
 |Import |`button`    |Attempts to import whatever config is present in the `JSON` field|
 
 
-## Icon Manager
+# Icon Manager
 
 The Icon manager is an **_experimental feature_** that allows for the import of external icons, extending the [default list of available icons](JSON%20Protocol#icon-keys).
 
@@ -175,7 +194,7 @@ The specified URL must resolve to a .PNG file. The following specification is ad
 > 
 > **_NOTE:_** The `Icon Manager` section does not appear on Pebble Original (Aplite) devices (see the [known issue](Known%20Issues#pebble-original-aplite-does-not-support-custom-icons)).
 
-### Example
+## Example
 
 After selecting "Add Icon" in the `Custom Icons` selection menu, you will be presented with a small form to fill in:
 
