@@ -1,3 +1,16 @@
+# JSON input on IOS
+### Issue
+
+Keying JSON in the configuration menu on iOS can produce unexpected errors
+### Reason 
+
+The keyboard layout on iOS is such that the default double quote character is invalid when used to key JSON
+### Workaround
+
+This can be resolved by long-pressing the double quotes character on the keyboard and selecting the first alternate character:
+
+<img src=resources/Known%20Issues/quotes.png width=300/>
+
 # Pebble Original (Aplite) does not support custom icons
 ### Issue
 
